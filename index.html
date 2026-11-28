@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6d0e17" />
+  <title>Pratik &amp; Nisha · Shubh Vivah · 19 Mangsir 2083</title>
+  <meta name="description" content="Together with their families, Mr. Tej Prasad Ghimire & Mrs. Shobha Ghimire and Mr. Shivaraj Marattha & Mrs. Shreemaya Marattha joyfully invite you to celebrate the wedding of Pratik Ghimire & Nisha Marattha on 19 Mangsir 2083 (5 December 2026)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Karma:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <link rel="preload" as="image" href="assets/art/envelope-landing.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/art/envelope-seal-hd.png" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/art/mandap-hero.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/art/ganesha-logo.png" />
+  <link rel="preload" as="image" href="assets/art/lantern-floral-left.png" />
+  <link rel="preload" as="image" href="assets/art/lantern-crimson-gold.png" />
+  <link rel="preload" as="image" href="assets/art/book-cover-hd.jpg" />
+  <link rel="preload" as="image" href="assets/media/img1.jpeg" />
+</head>
+<body>
+
+  <!-- Desktop ambient royal burgundy backdrop (matches Shubh Aarambh stage) -->
+  <div class="royal-stage-bg" aria-hidden="true"></div>
+
+  <!-- Floating Language Switcher (EN / ने) -->
+  <div class="lang-switch" role="group" aria-label="Language switcher">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="ne">ने</button>
+  </div>
+
+  <!-- Background Audio + Floating Equalizer Button (matches Shubh Aarambh bottom-right pill) -->
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/media/music.mp3" type="audio/mpeg" />
+    <source src="assets/media/music.mpeg" type="audio/mpeg" />
+  </audio>
+  <button type="button" id="musicToggle" class="music-fab" aria-label="Toggle wedding music" hidden>
+    <span class="eq-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <svg class="eq-muted-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" opacity="0.45"/>
+      <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 4l16 16"/>
+    </svg>
+  </button>
+
+  <!-- Global Falling Rose Petals Layer -->
+  <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
+
+  <!-- ============ 0 · EMBOSSED WAX-SEAL ENVELOPE INTRO (3D Flap Fold + Sunbeams) ============ -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-stage" id="envelopeTrigger" tabindex="0" role="button" aria-label="Tap to reveal wedding invitation">
+      <!-- Layer 1: Luminous Interior & Rotating Golden Sunbeams Revealed Inside Envelope -->
+      <div class="env-interior" aria-hidden="true">
+        <div class="env-sunbeams"></div>
+      </div>
+
+      <!-- Layer 2: Stationary Lower Envelope Body (embossed roses, शुभ विवाह, shloka) -->
+      <img class="env-body-hd" src="assets/art/envelope-landing.jpg" alt="Shubh Vivah Embossed Floral Wedding Envelope" />
+
+      <!-- Layer 3: Real 3D Hinged Top Flap + Attached Crimson Ganesha Wax Seal -->
+      <div class="env-flap-hinge" id="envFlapHinge">
+        <img class="env-flap-hd" src="assets/art/envelope-landing.jpg" alt="" aria-hidden="true" />
+        <div class="env-seal-ribbon" aria-hidden="true"></div>
+        <img class="env-seal-attached" src="assets/art/envelope-seal-hd.png" alt="Lord Ganesha Crimson Wax Seal — Tap to Reveal" />
+      </div>
+
+      <!-- Golden Burst Glow + Sparkle Particles (Frames 5-7) -->
+      <div class="env-light-burst" id="envLightBurst" aria-hidden="true"></div>
+      <div class="env-sparkles" id="envSparkles" aria-hidden="true"></div>
+
+      <!-- Subtle Couple & Date Tag near bottom -->
+      <p class="env-couple-pill">
+        <span class="l-en">Pratik &amp; Nisha &middot; 19 Mangsir 2083</span>
+        <span class="l-ne">प्रतिक र निशा &middot; १९ मंसिर २०८३</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ MAIN INVITATION SHELL ============ -->
+  <main id="invitationShell" class="invitation-shell">
+
+    <!-- ===== 1 · SUNSET MANDAP HERO (Exact Upload 2 Template + Flying Doves) ===== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-art-wrap">
+        <img class="hero-mandap-img" src="assets/art/mandap-hero.jpg" alt="Traditional floral wedding mandap at sunset with hanging lanterns and floral canopy" />
+      </div>
+
+      <!-- Animated White Doves / Pigeons Flying Out from the Hanging Lanterns -->
+      <div class="hero-doves" id="heroDoves" aria-hidden="true">
+        <div class="dove dove-l1">
+          <svg viewBox="0 0 80 60" width="54" height="40">
+            <g class="dove-wing-back"><path d="M38 30 C26 12, 10 8, 4 14 C12 22, 22 28, 34 33 Z" fill="rgba(255,252,246,0.82)"/></g>
+            <path d="M24 36 C34 31, 48 28, 60 30 C64 31, 69 30, 72 28 C70 33, 66 36, 60 36 C48 39, 34 42, 16 47 C20 42, 22 39, 24 36 Z" fill="#fffdf9"/>
+            <g class="dove-wing-front"><path d="M40 31 C34 10, 18 2, 12 6 C18 18, 28 28, 37 35 Z" fill="#ffffff" stroke="rgba(218,200,185,0.45)" stroke-width="0.6"/></g>
+          </svg>
+        </div>
+        <div class="dove dove-l2">
+          <svg viewBox="0 0 80 60" width="44" height="33">
+            <g class="dove-wing-back"><path d="M38 30 C26 12, 10 8, 4 14 C12 22, 22 28, 34 33 Z" fill="rgba(255,252,246,0.78)"/></g>
+            <path d="M24 36 C34 31, 48 28, 60 30 C64 31, 69 30, 72 28 C70 33, 66 36, 60 36 C48 39, 34 42, 16 47 C20 42, 22 39, 24 36 Z" fill="#fffdf9"/>
+            <g class="dove-wing-front"><path d="M40 31 C34 10, 18 2, 12 6 C18 18, 28 28, 37 35 Z" fill="#ffffff" stroke="rgba(218,200,185,0.45)" stroke-width="0.6"/></g>
+          </svg>
+        </div>
+        <div class="dove dove-r1">
+          <svg viewBox="0 0 80 60" width="52" height="39">
+            <g class="dove-wing-back"><path d="M38 30 C26 12, 10 8, 4 14 C12 22, 22 28, 34 33 Z" fill="rgba(255,252,246,0.82)"/></g>
+            <path d="M24 36 C34 31, 48 28, 60 30 C64 31, 69 30, 72 28 C70 33, 66 36, 60 36 C48 39, 34 42, 16 47 C20 42, 22 39, 24 36 Z" fill="#fffdf9"/>
+            <g class="dove-wing-front"><path d="M40 31 C34 10, 18 2, 12 6 C18 18, 28 28, 37 35 Z" fill="#ffffff" stroke="rgba(218,200,185,0.45)" stroke-width="0.6"/></g>
+          </svg>
+        </div>
+        <div class="dove dove-r2">
+          <svg viewBox="0 0 80 60" width="40" height="30">
+            <g class="dove-wing-back"><path d="M38 30 C26 12, 10 8, 4 14 C12 22, 22 28, 34 33 Z" fill="rgba(255,252,246,0.75)"/></g>
+            <path d="M24 36 C34 31, 48 28, 60 30 C64 31, 69 30, 72 28 C70 33, 66 36, 60 36 C48 39, 34 42, 16 47 C20 42, 22 39, 24 36 Z" fill="#fffdf9"/>
+            <g class="dove-wing-front"><path d="M40 31 C34 10, 18 2, 12 6 C18 18, 28 28, 37 35 Z" fill="#ffffff" stroke="rgba(218,200,185,0.45)" stroke-width="0.6"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-header-content" id="heroHeader">
+        <p class="hero-kicker hero-stagger s1">
+          <span class="l-en">THE WEDDING INVITATION OF</span>
+          <span class="l-ne">शुभ विवाहको हार्दिक निमन्त्रणा</span>
+        </p>
+
+        <h2 class="hero-names hero-stagger s2">
+          <span class="hero-name-line l-en">Pratik Ghimire</span>
+          <span class="hero-name-line l-ne">प्रतिक घिमिरे</span>
+          <span class="hero-amp">&amp;</span>
+          <span class="hero-name-line l-en">Nisha Marattha</span>
+          <span class="hero-name-line l-ne">निशा मराट्ठा</span>
+        </h2>
+
+        <div class="hero-countdown countdown hero-stagger s3" id="heroCountdown" data-target="2026-12-05T12:00:00+05:45" aria-label="Countdown to our wedding day — 19 Mangsir 2083">
+          <div class="hcd-item">
+            <span class="hcd-num" data-cd="days">--</span>
+            <span class="hcd-lab">
+              <span class="l-en">Days</span>
+              <span class="l-ne">दिन</span>
+            </span>
+          </div>
+          <span class="hcd-sep" aria-hidden="true">:</span>
+          <div class="hcd-item">
+            <span class="hcd-num" data-cd="hours">--</span>
+            <span class="hcd-lab">
+              <span class="l-en">Hrs</span>
+              <span class="l-ne">घण्टा</span>
+            </span>
+          </div>
+          <span class="hcd-sep" aria-hidden="true">:</span>
+          <div class="hcd-item">
+            <span class="hcd-num" data-cd="mins">--</span>
+            <span class="hcd-lab">
+              <span class="l-en">Min</span>
+              <span class="l-ne">मिनेट</span>
+            </span>
+          </div>
+          <span class="hcd-sep" aria-hidden="true">:</span>
+          <div class="hcd-item">
+            <span class="hcd-num" data-cd="secs">--</span>
+            <span class="hcd-lab">
+              <span class="l-en">Sec</span>
+              <span class="l-ne">सेकेन्ड</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="l-en">SCROLL</span>
+        <span class="l-ne">तल सार्नुहोस्</span>
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M12 16.5L5.5 10l1.4-1.4 5.1 5.1 5.1-5.1L18.5 10z"/></svg>
+      </div>
+    </section>
+
+    <!-- ===== 2 · UNFURLING ROYAL PARCHMENT SCROLL ===== -->
+    <section class="ivory-section scroll-invite-section" id="invitation">
+      <img class="hanging-lantern-hd lantern-left lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="royal-scroll" id="royalScroll">
+        <!-- Top wooden-gold scroll roller -->
+        <div class="scroll-roller scroll-roller-top">
+          <img src="assets/art/scroll-roller.png" alt="" aria-hidden="true" />
+        </div>
+
+        <!-- Parchment paper body that unfurls -->
+        <div class="scroll-paper-mask">
+          <div class="scroll-paper">
+            <div class="scroll-gold-inner">
+              <div class="scroll-ganesha">
+                <img class="scroll-ganesha-img" src="assets/art/ganesha-logo.png" alt="Lord Ganesha" />
+              </div>
+
+              <p class="scroll-shloka">
+                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+              </p>
+
+              <p class="scroll-parents">
+                <span class="l-en">Mr. Tej Prasad Ghimire &amp;<br />Mrs. Shobha Ghimire</span>
+                <span class="l-ne">श्री तेज प्रसाद घिमिरे तथा<br />श्रीमती शोभा घिमिरे</span>
+              </p>
+
+              <p class="scroll-invite-copy">
+                <span class="l-en">Cordially request the honor of your presence at the wedding celebration of their beloved son</span>
+                <span class="l-ne">आफ्ना सुपुत्रको शुभ विवाह समारोहमा हजुरको गरिमामय उपस्थितिको लागि हार्दिक निमन्त्रणा गर्दछौं</span>
+              </p>
+
+              <div class="scroll-couple">
+                <h3 class="scroll-person">
+                  <span class="l-en">Pratik Ghimire</span>
+                  <span class="l-ne">प्रतिक घिमिरे</span>
+                </h3>
+                <span class="scroll-and">
+                  <span class="l-en">and</span>
+                  <span class="l-ne">तथा</span>
+                </span>
+                <h3 class="scroll-person">
+                  <span class="l-en">Nisha Marattha</span>
+                  <span class="l-ne">निशा मराट्ठा</span>
+                </h3>
+              </div>
+
+              <p class="scroll-relation">
+                <span class="l-en">Daughter of</span>
+                <span class="l-ne">सुपुत्री</span>
+              </p>
+
+              <p class="scroll-parents">
+                <span class="l-en">Mr. Shivaraj Marattha &amp;<br />Mrs. Shreemaya Marattha</span>
+                <span class="l-ne">श्री शिवराज मराट्ठा तथा<br />श्रीमती श्रीमाया मराट्ठा</span>
+              </p>
+
+              <div class="scroll-lotus-foot">
+                <img src="assets/art/scroll-lotus-clean.png" alt="" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom wooden-gold scroll roller -->
+        <div class="scroll-roller scroll-roller-bottom">
+          <img src="assets/art/scroll-roller.png" alt="" aria-hidden="true" />
+        </div>
+      </div>
+
+      <!-- Bottom Floral Corner Vines Connecting Scroll -> Meet The Couple -->
+      <img class="sec-floral sec-floral-bl" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+      <img class="sec-floral sec-floral-br" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ===== 3 · MEET THE COUPLE (HD Floral Hanging Lanterns + Getting to Know Us) ===== -->
+    <section class="ivory-section couple-section" id="couple">
+      <!-- HD White-Rose Floral Vines & Hanging Glowing Brass Lanterns on BOTH Sides (Upload 1) -->
+      <img class="hanging-lantern-hd lantern-left" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="section-head couple-head reveal">
+        <p class="script-eyebrow gold-dark">
+          <span class="l-en">Getting to Know Us</span>
+          <span class="l-ne">हाम्रो चिनारी</span>
+        </p>
+        <h2 class="section-title">
+          <span class="l-en">Meet The Couple</span>
+          <span class="l-ne">वर र वधुको परिचय</span>
+        </h2>
+        <div class="filigree-divider" aria-hidden="true"><span></span><i>❦</i><span></span></div>
+        <p class="section-sub">
+          <span class="l-en">Two hearts, one beautiful journey together.</span>
+          <span class="l-ne">दुई हृदय, एउटै सुन्दर जीवनयात्रा।</span>
+        </p>
+      </div>
+
+      <!-- Groom Profile -->
+      <article class="couple-profile reveal">
+        <div class="mandala-frame-wrap">
+          <img class="couple-frame-img" src="assets/art/couple-frame.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <div class="mandala-photo">
+            <img src="assets/media/groom.jpg" alt="Pratik Ghimire — The Groom" loading="lazy" />
+          </div>
+        </div>
+
+        <p class="role-kicker">
+          <span class="l-en">THE GROOM</span>
+          <span class="l-ne">वर</span>
+        </p>
+        <h3 class="person-name">
+          <span class="l-en">Pratik Ghimire</span>
+          <span class="l-ne">प्रतिक घिमिरे</span>
+        </h3>
+        <p class="person-parents">
+          <span class="l-en">Son of Mr. Tej Prasad Ghimire &amp; Mrs. Shobha Ghimire</span>
+          <span class="l-ne">श्री तेज प्रसाद घिमिरे र श्रीमती शोभा घिमिरेका सुपुत्र</span>
+        </p>
+      </article>
+
+      <!-- Delicate divider between Groom & Bride -->
+      <div class="couple-mid-orn reveal" aria-hidden="true"><span>✦</span></div>
+
+      <!-- Bride Profile -->
+      <article class="couple-profile reveal">
+        <div class="mandala-frame-wrap">
+          <img class="couple-frame-img" src="assets/art/couple-frame.jpg" alt="" aria-hidden="true" loading="lazy" />
+          <div class="mandala-photo">
+            <img src="assets/media/bride.jpg" alt="Nisha Marattha — The Bride" loading="lazy" />
+          </div>
+        </div>
+
+        <p class="role-kicker">
+          <span class="l-en">THE BRIDE</span>
+          <span class="l-ne">वधु</span>
+        </p>
+        <h3 class="person-name">
+          <span class="l-en">Nisha Marattha</span>
+          <span class="l-ne">निशा मराट्ठा</span>
+        </h3>
+        <p class="person-parents">
+          <span class="l-en">Daughter of Mr. Shivaraj Marattha &amp; Mrs. Shreemaya Marattha</span>
+          <span class="l-ne">श्री शिवराज मराट्ठा र श्रीमती श्रीमाया मराट्ठाकी सुपुत्री</span>
+        </p>
+      </article>
+
+      <!-- Family Blessings Quote (from previous website, styled in Shubh Aarambh aesthetic) -->
+      <div class="blessings-strip reveal">
+        <p class="poetic-quote">
+          <span class="l-en">&ldquo;Two souls woven together by a sacred thread and a garland of jasmine.&rdquo;</span>
+          <span class="l-ne">&ldquo;पवित्र बन्धन र प्रेमको मालाले गाँसिएका दुई आत्मा।&rdquo;</span>
+        </p>
+
+        <div class="family-notes-grid">
+          <div class="family-note-card">
+            <span class="note-from">
+              <span class="l-en">Ghimire Family</span>
+              <span class="l-ne">घिमिरे परिवार</span>
+            </span>
+            <p class="l-en">&ldquo;From holding your little hand to watching you hold hers forever, our hearts are full. May your love grow stronger with every passing day.&rdquo;</p>
+            <p class="l-ne">&ldquo;तिम्रो सानो हात समातेर हिँडाएको दिनदेखि, अब उसको हात समातेको हेर्दासम्म — हाम्रो हृदय भरिएको छ। तिम्रो प्रेम हरेक दिन अझ गहिरो होस्।&rdquo;</p>
+          </div>
+          <div class="family-note-card">
+            <span class="note-from">
+              <span class="l-en">Marattha Family</span>
+              <span class="l-ne">मराट्ठा परिवार</span>
+            </span>
+            <p class="l-en">&ldquo;Our little girl has found her forever. Wishing you both a lifetime of love, joy, and beautiful memories together.&rdquo;</p>
+            <p class="l-ne">&ldquo;हाम्री सानी छोरीले आफ्नो सधैंको साथी पाइन्। तिमीहरूलाई जीवनभरको प्रेम, खुसी र सुन्दर सम्झनाहरूको शुभकामना।&rdquo;</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lavender & Jasmine Corner Bouquets Framing Transition Into Save The Date (Upload 4!) -->
+      <img class="sec-floral sec-floral-bl floral-tear-anchor" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+      <img class="sec-floral sec-floral-br floral-tear-anchor" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ===== 4 · SAVE THE DATE (PULL DOWN REVEAL + COUNTDOWN) ===== -->
+    <section class="crimson-section save-date-section" id="save-the-date">
+      <div class="torn-edge torn-top" aria-hidden="true"></div>
+
+      <img class="crimson-lantern crimson-lantern-left" src="assets/art/lantern-crimson-gold.png" alt="" aria-hidden="true" />
+      <img class="crimson-lantern crimson-lantern-right" src="assets/art/lantern-crimson-gold.png" alt="" aria-hidden="true" />
+
+      <div class="crimson-inner reveal">
+        <p class="script-eyebrow gold">
+          <span class="l-en">A Little Surprise</span>
+          <span class="l-ne">एक विशेष पल</span>
+        </p>
+        <h2 class="crimson-title">
+          <span class="l-en">Save The Date</span>
+          <span class="l-ne">मिति सुरक्षित राख्नुहोस्</span>
+        </h2>
+        <p class="crimson-sub">
+          <span class="l-en">Behind this seal lies a date that will begin our forever.<br />Pull down or tap to discover our special day.</span>
+          <span class="l-ne">यो मोहरभित्र हाम्रो शुभ विवाहको विशेष मिति लुकेको छ।<br />हेर्न तल तान्नुहोस् वा थिच्नुहोस्।</span>
+        </p>
+
+        <!-- Interactive Pull-Down Reveal Card (Frames 10-12) -->
+        <div class="std-stage" id="stdStage">
+          <!-- Confetti Canvas -->
+          <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+          <!-- Revealed Date & Live Countdown Underneath -->
+          <div class="std-revealed-card">
+            <div class="std-party-icon" aria-hidden="true">🎉</div>
+            <p class="std-kicker">
+              <span class="l-en">WE&rsquo;RE GETTING MARRIED</span>
+              <span class="l-ne">हाम्रो शुभ विवाह</span>
+            </p>
+            <h3 class="std-main-date">
+              <span class="l-en">Sat, 5 Dec 2026</span>
+              <span class="l-ne">शनिवार, १९ मंसिर २०८३</span>
+            </h3>
+            <p class="std-bs-date">
+              <span class="l-en">19 Mangsir 2083 (B.S.) &middot; 2083/08/19</span>
+              <span class="l-ne">२०८३/०८/१९ &middot; ५ डिसेम्बर २०२६</span>
+            </p>
+
+            <!-- 4 Circular Countdown Rings (matches Frame 12) -->
+            <div class="std-countdown countdown" id="mainCountdown" data-target="2026-12-05T12:00:00+05:45">
+              <div class="cd-ring">
+                <span class="cd-val" data-cd="days">--</span>
+                <span class="cd-lbl"><span class="l-en">DAYS</span><span class="l-ne">दिन</span></span>
+              </div>
+              <div class="cd-ring">
+                <span class="cd-val" data-cd="hours">--</span>
+                <span class="cd-lbl"><span class="l-en">HOURS</span><span class="l-ne">घण्टा</span></span>
+              </div>
+              <div class="cd-ring">
+                <span class="cd-val" data-cd="mins">--</span>
+                <span class="cd-lbl"><span class="l-en">MINUTES</span><span class="l-ne">मिनेट</span></span>
+              </div>
+              <div class="cd-ring">
+                <span class="cd-val" data-cd="secs">--</span>
+                <span class="cd-lbl"><span class="l-en">SECONDS</span><span class="l-ne">सेकेन्ड</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cream Pull-Down Cover Sheet -->
+          <div class="std-cover" id="stdCover" role="button" tabindex="0" aria-label="Pull down or tap to reveal the wedding date">
+            <div class="std-cover-border">
+              <div class="std-pull-cord" aria-hidden="true"></div>
+              <div class="std-pull-seal">
+                <span>PULL</span>
+              </div>
+              <p class="std-pull-text">
+                <span class="l-en">PULL DOWN TO REVEAL</span>
+                <span class="l-ne">तल तान्नुहोस् वा थिच्नुहोस्</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="torn-edge torn-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== 5 · PHOTO MEMORIES (SHUBH AARAMBH THEME + CLICK/SWIPE STACKED DECK) ===== -->
+    <section class="ivory-section memories-section" id="memories">
+      <img class="hanging-lantern-hd lantern-left lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="section-head section-head-framed reveal">
+        <p class="script-eyebrow gold-dark">
+          <span class="l-en">Captured Moments</span>
+          <span class="l-ne">अविस्मरणीय पलहरू</span>
+        </p>
+        <h2 class="section-title">
+          <span class="l-en">Photo Memories</span>
+          <span class="l-ne">तस्वीर सम्झनाहरू</span>
+        </h2>
+        <p class="section-sub">
+          <span class="l-en">Every smile, every laugh, every stolen glance &mdash; captured forever.</span>
+          <span class="l-ne">हरेक मुस्कान, हरेक हाँसो र सुन्दर पलहरू &mdash; सधैंका लागि सँगालिएका।</span>
+        </p>
+      </div>
+
+      <!-- Fairy-light glowing strings + Stacked Interactive Polaroid Deck -->
+      <div class="memories-stage reveal">
+        <!-- Upper & Lower Glowing Fairy Light Garlands (matches Frames 13-15) -->
+        <svg class="fairy-lights fairy-top" viewBox="0 0 420 76" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-10 14 Q 210 64 430 18" fill="none" stroke="rgba(165,134,82,0.55)" stroke-width="1.3"/>
+          <g class="fairy-bulbs">
+            <circle cx="42" cy="27" r="4" fill="#fff6cc"/><circle cx="105" cy="39" r="4.5" fill="#ffeaa0"/>
+            <circle cx="174" cy="46" r="4" fill="#fff6cc"/><circle cx="246" cy="46" r="4.5" fill="#ffe694"/>
+            <circle cx="315" cy="39" r="4" fill="#fff6cc"/><circle cx="378" cy="28" r="4.5" fill="#ffeaa0"/>
+          </g>
+        </svg>
+
+        <svg class="fairy-lights fairy-bottom" viewBox="0 0 420 76" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-10 22 Q 210 70 430 16" fill="none" stroke="rgba(165,134,82,0.48)" stroke-width="1.2"/>
+          <g class="fairy-bulbs">
+            <circle cx="58" cy="36" r="4" fill="#ffeaa0"/><circle cx="136" cy="48" r="4.5" fill="#fff6cc"/>
+            <circle cx="218" cy="51" r="4" fill="#ffe694"/><circle cx="298" cy="45" r="4.5" fill="#fff6cc"/>
+            <circle cx="366" cy="32" r="4" fill="#ffeaa0"/>
+          </g>
+        </svg>
+
+        <!-- Stacked Card Deck (Click or Swipe Top Photo -> Next Photo Appears!) -->
+        <div class="stack-deck" id="stackDeck" aria-label="Couple photo memories stack. Click or swipe for next photo.">
+          <figure class="polaroid-card" data-index="0">
+            <img src="assets/media/img1.jpeg" alt="Pratik and Nisha golden hour embrace" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="0">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="1">
+            <img src="assets/media/img2.jpeg" alt="Pratik and Nisha Save The Date 05.12.2026" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="1">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="2">
+            <img src="assets/media/img3.jpeg" alt="Pratik and Nisha smiling together" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="2">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="3">
+            <img src="assets/media/img4.jpeg" alt="Pratik and Nisha garden portrait" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="3">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="4">
+            <img src="assets/media/img5.jpeg" alt="Pratik and Nisha handprint painting" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="4">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="5">
+            <img src="assets/media/img6.jpeg" alt="Pratik and Nisha on a traditional swing" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="5">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="6">
+            <img src="assets/media/img7.jpeg" alt="Pratik and Nisha close portrait" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="6">⤢</button>
+          </figure>
+          <figure class="polaroid-card" data-index="7">
+            <img src="assets/media/img8.jpeg" alt="Pratik and Nisha walking hand in hand" loading="eager" />
+            <button type="button" class="card-zoom-btn" aria-label="View photo fullscreen" data-zoom="7">⤢</button>
+          </figure>
+        </div>
+
+        <!-- Counter + Dots + Hint (Shubh Aarambh Style) -->
+        <div class="memories-meta">
+          <div class="memories-counter" id="memoriesCounter">01 / 08</div>
+          <div class="memories-dots" id="memoriesDots" aria-hidden="true"></div>
+          <p class="memories-hint">
+            <span class="l-en">TAP OR SWIPE PHOTO FOR NEXT MEMORY</span>
+            <span class="l-ne">अर्को तस्वीर हेर्न थिच्नुहोस् वा स्वाइप गर्नुहोस्</span>
+          </p>
+        </div>
+      </div>
+
+      <img class="sec-floral sec-floral-bl" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+      <img class="sec-floral sec-floral-br" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ===== 6 · WEDDING FUNCTIONS (HD ROYAL PALACE 3D FLIPBOOK ALBUM — RECEPTION ONLY) ===== -->
+    <section class="ivory-section functions-section" id="functions">
+      <img class="hanging-lantern-hd lantern-left lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="flipbook-container reveal" id="flipbook">
+
+        <!-- STATE 0: Closed Ultra-HD Royal Palace Hardcover Book (Upload 3) -->
+        <div class="book-view book-cover active" id="bookCover" role="button" tabindex="0" aria-label="Tap to open Wedding Functions booklet">
+          <img class="book-cover-hd-bg" src="assets/art/book-cover-hd.jpg" alt="" aria-hidden="true" />
+          <div class="book-arch-frame">
+            <div class="book-cover-content">
+              <div class="book-ganesha" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="38" height="38">
+                  <path fill="currentColor" d="M32 6c-3.8 0-6.5 2.4-6.5 5.6 0 1.4.6 2.7 1.6 3.6-4.7 1.3-8.1 5.4-8.1 10.6 0 3.7 1.8 6.8 4.8 8.7-2.6 2.1-4.3 5.3-4.3 9 0 6.2 5 11.2 11.2 11.2 4.1 0 7.7-2.2 9.7-5.5 1.7.7 3.8.5 5.2-.9 1.6-1.6 1.6-4.2 0-5.8-1.1-1.1-2.8-1.4-4.2-.8-.3-3.4-2-6.3-4.6-8.1 2.7-1.9 4.4-5 4.4-8.5 0-5.2-3.4-9.4-8.2-10.7 1-.9 1.6-2.2 1.6-3.6C34.6 8.4 35.8 6 32 6zm0 12.7c4.2 0 7.5 3.3 7.5 7.4 0 3.4-2.3 6.2-5.4 7.1-1 .3-1.6 1.2-1.4 2.2.3 1.8 1.9 3 3.7 2.8 1.5-.2 2.9.6 3.5 2 .7 1.6.1 3.4-1.3 4.3-1.4.9-3.2.7-4.4-.4-.7-.6-1.8-.5-2.3.3-1.2 2-3.4 3.2-5.7 3.2-3.7 0-6.7-3-6.7-6.7 0-3.2 2.2-5.9 5.3-6.5.9-.2 1.5-1.1 1.3-2-.2-.9-1-1.5-1.9-1.5-3.4-.3-6-3.2-6-6.7 0-4.1 3.3-7.5 7.5-7.5z"/>
+                </svg>
+              </div>
+
+              <h2 class="book-title">
+                <span class="l-en">Wedding Functions</span>
+                <span class="l-ne">विवाह कार्यक्रम</span>
+              </h2>
+              <div class="book-tiny-orn">❦</div>
+              <p class="book-sub">
+                <span class="l-en">We would love to celebrate with you.</span>
+                <span class="l-ne">यस शुभ अवसरमा हजुरको उपस्थिति प्रार्थनीय छ।</span>
+              </p>
+
+              <div class="book-dotted-rule" aria-hidden="true"></div>
+
+              <ul class="book-toc book-toc-single">
+                <li>
+                  <span class="toc-name"><span class="l-en">Reception Party</span><span class="l-ne">प्रीतिभोज समारोह</span></span>
+                  <span class="toc-dots"></span>
+                  <span class="toc-date"><span class="l-en">Sun, 6 Dec 2026</span><span class="l-ne">२० मंसिर २०८३</span></span>
+                </li>
+                <li class="toc-venue-row">
+                  <span class="toc-venue-line">
+                    <span class="l-en">📍 Hotel The Narayani (Gaindakot 2, Nawalpur)</span>
+                    <span class="l-ne">📍 होटल द नारायणी (गैंडाकोट २, नवलपुर)</span>
+                  </span>
+                </li>
+              </ul>
+
+              <p class="book-tap-cta">
+                <span class="l-en">✦ TAP THE COVER TO OPEN ✦</span>
+                <span class="l-ne">✦ खोल्न कभरमा थिच्नुहोस् ✦</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATE 1: Open Flipbook Spread Page (Reception Party) -->
+        <div class="book-view book-spread" id="bookSpread">
+          <div class="spread-frame" id="spreadCard">
+            <!-- Top Half: Event Number + Illustration + Poetic Caption -->
+            <div class="spread-top">
+              <p class="spread-ev-num" id="evNumber">EVENT &middot; 01</p>
+              <div class="spread-art-box">
+                <img id="evArt" src="assets/art/event-reception.jpg" alt="Reception Party illustration" />
+              </div>
+              <p class="spread-poetic" id="evPoetic"></p>
+            </div>
+
+            <!-- Horizontal Book Fold Crease -->
+            <div class="spread-crease" aria-hidden="true"></div>
+
+            <!-- Bottom Half: Title + Dates + Time + Venue + Actions -->
+            <div class="spread-bottom">
+              <h3 class="spread-title" id="evTitle"></h3>
+              <p class="spread-date-ad" id="evDateAd"></p>
+              <p class="spread-date-bs" id="evDateBs"></p>
+              <div class="spread-dot">◆</div>
+
+              <p class="spread-meta">
+                <span class="meta-ico">🕒</span> <span id="evTime"></span>
+              </p>
+              <p class="spread-meta">
+                <span class="meta-ico">📍</span> <span id="evVenue"></span>
+              </p>
+
+              <div class="spread-actions">
+                <a id="evDirBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-crimson-pill">
+                  <span class="l-en">Get Directions ›</span>
+                  <span class="l-ne">बाटो हेर्नुहोस् ›</span>
+                </a>
+                <button type="button" id="evCalBtn" class="btn-cream-pill">
+                  <span class="l-en">Add to Calendar ›</span>
+                  <span class="l-ne">पात्रोमा राख्नुहोस् ›</span>
+                </button>
+              </div>
+
+              <div class="spread-page-nav">
+                <button type="button" id="spreadPrevBtn" class="page-chip">‹ Close</button>
+                <button type="button" id="spreadNextBtn" class="page-chip">End ›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATE 2: Burgundy Back Cover -->
+        <div class="book-view book-back" id="bookBack" role="button" tabindex="0" aria-label="Tap to view Wedding Functions cover again">
+          <div class="book-spine book-spine-right" aria-hidden="true"></div>
+          <div class="book-back-content">
+            <span class="back-heart">♥</span>
+            <p class="l-en">We can&rsquo;t wait to celebrate with you</p>
+            <p class="l-ne">हजुरहरूसँग यो खुसी मनाउन हामी आतुर छौं</p>
+            <span class="back-replay">
+              <span class="l-en">Tap to read again</span>
+              <span class="l-ne">पुनः हेर्न थिच्नुहोस्</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Bottom Circle Navigation Bar (< 01 / 01 >) -->
+        <div class="book-nav-bar">
+          <button type="button" id="bookNavPrev" class="nav-circle" aria-label="Previous page">‹</button>
+          <span class="book-page-counter" id="bookCounter">01 / 01</span>
+          <button type="button" id="bookNavNext" class="nav-circle primary" aria-label="Next page">›</button>
+        </div>
+      </div>
+
+      <img class="sec-floral sec-floral-bl floral-tear-anchor" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+      <img class="sec-floral sec-floral-br floral-tear-anchor" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+    </section>
+
+    <!-- ===== 7 · THE VENUE (RECEPTION VENUE ONLY + GOOGLE MAPS, Frames 28-29) ===== -->
+    <section class="crimson-section venue-section" id="venues">
+      <div class="torn-edge torn-top" aria-hidden="true"></div>
+
+      <img class="crimson-lantern crimson-lantern-left" src="assets/art/lantern-crimson-gold.png" alt="" aria-hidden="true" />
+      <img class="crimson-lantern crimson-lantern-right" src="assets/art/lantern-crimson-gold.png" alt="" aria-hidden="true" />
+
+      <div class="crimson-inner reveal">
+        <p class="script-eyebrow gold">
+          <span class="l-en">Find Us</span>
+          <span class="l-ne">स्थान विवरण</span>
+        </p>
+        <h2 class="crimson-title">
+          <span class="l-en">The Venue</span>
+          <span class="l-ne">समारोह स्थल</span>
+        </h2>
+        <p class="crimson-sub">
+          <span class="l-en">Where Hearts Unite</span>
+          <span class="l-ne">जहाँ दुई हृदय एक हुन्छन्</span>
+        </p>
+
+        <!-- Reception Venue Card Showcase -->
+        <div class="venue-showcase" id="venueShowcase">
+          <div class="venue-photo-frame">
+            <img id="venueImg" src="assets/media/hotel_the_narayani.jpg" alt="Hotel The Narayani" loading="lazy" />
+            <div class="venue-photo-badge" id="venueBadge">Reception Party &middot; 20 Mangsir 2083 &middot; 6 Dec 2026</div>
+          </div>
+
+          <div class="venue-info-card">
+            <p class="venue-kicker">
+              <span class="l-en">RECEPTION VENUE</span>
+              <span class="l-ne">प्रीतिभोज स्थल</span>
+            </p>
+            <h3 class="venue-card-name" id="venueName">Hotel The Narayani</h3>
+            <p class="venue-card-addr" id="venueAddr">Gaindakot 2, Nawalpur</p>
+
+            <div class="venue-cta-stack">
+              <a id="venueDirLink" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+The+Narayani+Gaindakot+2+Nawalpur" target="_blank" rel="noopener noreferrer" class="btn-rose-wide">
+                <span class="l-en">➤ Get Directions</span>
+                <span class="l-ne">➤ बाटो पत्ता लगाउनुहोस्</span>
+              </a>
+              <a id="venueMapLink" href="https://www.google.com/maps/search/?api=1&query=Hotel+The+Narayani+Gaindakot+2+Nawalpur" target="_blank" rel="noopener noreferrer" class="btn-ivory-wide">
+                <span class="l-en">📍 Open Google Maps</span>
+                <span class="l-ne">📍 गुगल म्याप्समा खोल्नुहोस्</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Embedded Live Map Preview (Frame 29) -->
+          <div class="venue-map-embed">
+            <iframe id="venueIframe" title="Hotel The Narayani Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Hotel+The+Narayani+Gaindakot+2+Nawalpur&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="torn-edge torn-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== 8 · WISHES & BLESSINGS GUESTBOOK ===== -->
+    <section class="ivory-section guestbook-section" id="wishes">
+      <img class="hanging-lantern-hd lantern-left lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="section-head section-head-framed reveal">
+        <p class="script-eyebrow gold-dark">
+          <span class="l-en">Warm Blessings</span>
+          <span class="l-ne">हार्दिक शुभकामना</span>
+        </p>
+        <h2 class="section-title">
+          <span class="l-en">Leave a Blessing</span>
+          <span class="l-ne">शुभकामना सन्देश</span>
+        </h2>
+      </div>
+
+      <div class="wishes-card reveal">
+        <form id="gbForm" class="gb-form">
+          <label class="gb-field">
+            <span class="l-en">Your Name</span>
+            <span class="l-ne">तपाईंको नाम</span>
+            <input type="text" id="gbNameInput" name="name" placeholder="Full name" required />
+          </label>
+          <label class="gb-field">
+            <span class="l-en">Your Wishes</span>
+            <span class="l-ne">तपाईंको शुभकामना</span>
+            <textarea id="gbMsgInput" name="msg" rows="3" placeholder="Write a blessing for Pratik & Nisha…" required></textarea>
+          </label>
+          <button type="submit" class="btn-crimson-submit">
+            <span class="l-en">Send Blessings</span>
+            <span class="l-ne">शुभकामना पठाउनुहोस्</span>
+          </button>
+        </form>
+
+        <p id="gbThanks" class="gb-thanks" hidden>
+          <span class="l-en">Thank you for your heartfelt blessing! ♥</span>
+          <span class="l-ne">हजुरको हार्दिक शुभकामनाका लागि धन्यवाद! ♥</span>
+        </p>
+
+        <button type="button" id="gbToggle" class="gb-toggle-btn">
+          <span class="l-en">See Messages</span>
+          <span class="l-ne">सन्देशहरू हेर्नुहोस्</span>
+        </button>
+
+        <div id="gbList" class="gb-list" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===== 9 · CLOSING MONOGRAM WAX SEAL FOOTER (Frame 30) ===== -->
+    <footer class="ivory-section closing-footer" id="closing">
+      <img class="hanging-lantern-hd lantern-left lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+      <img class="hanging-lantern-hd lantern-right lantern-compact" src="assets/art/lantern-floral-left.png" alt="" aria-hidden="true" />
+
+      <div class="closing-inner reveal">
+        <p class="closing-quote">
+          <span class="l-en">&ldquo;Two souls, one heart, one beautiful journey.&rdquo;</span>
+          <span class="l-ne">&ldquo;दुई आत्मा, एउटै हृदय, एउटै सुन्दर जीवनयात्रा।&rdquo;</span>
+        </p>
+
+        <div class="gold-hairline closing-line"></div>
+
+        <!-- Glossy Crimson 3D Wax Seal Monogram (P & N) -->
+        <div class="monogram-seal" aria-label="P and N Monogram Wax Seal">
+          <div class="monogram-seal-ring">
+            <span>P &amp; N</span>
+          </div>
+        </div>
+
+        <h2 class="closing-names">
+          <span class="l-en">Pratik &amp; Nisha</span>
+          <span class="l-ne">प्रतिक र निशा</span>
+        </h2>
+
+        <div class="closing-orn" aria-hidden="true">
+          <span></span><i>❀</i><span></span>
+        </div>
+
+        <p class="closing-thanks">
+          <span class="l-en">&ldquo;Thank You for Being Part of Our Celebration&rdquo;</span>
+          <span class="l-ne">&ldquo;हाम्रो शुभ विवाह समारोहमा सहभागी हुनुभएकोमा हार्दिक धन्यवाद&rdquo;</span>
+        </p>
+
+        <p class="closing-date">
+          <span class="l-en">Reception: Sun, 6 Dec 2026 &middot; 20 Mangsir 2083 (B.S.)</span>
+          <span class="l-ne">प्रीतिभोज: आइतवार, २० मंसिर २०८३ &middot; ६ डिसेम्बर २०२६</span>
+        </p>
+        <p class="closing-venue">
+          <span class="l-en">Hotel The Narayani, Gaindakot 2, Nawalpur</span>
+          <span class="l-ne">होटल द नारायणी, गैंडाकोट २, नवलपुर</span>
+        </p>
+
+        <p class="closing-tag">✦ #PratikWedsNisha ✦</p>
+      </div>
+
+      <img class="sec-floral sec-floral-bl" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+      <img class="sec-floral sec-floral-br" src="assets/art/floral-corner-bl.png" alt="" aria-hidden="true" />
+    </footer>
+
+  </main>
+
+  <!-- ============ FULLSCREEN PHOTO LIGHTBOX (Frames 16-19) ============ -->
+  <div id="photoLightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close photo viewer">✕</button>
+    <button type="button" class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <div class="lb-frame">
+      <img id="lbImg" src="" alt="Couple photo memory" />
+    </div>
+    <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next photo">›</button>
+    <div class="lb-counter" id="lbCounter">1 / 8</div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
